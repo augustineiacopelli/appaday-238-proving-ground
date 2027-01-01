@@ -1,4 +1,4 @@
-/* Checks for the StockSight engine: node CoreCheck.js [--calibrate] */
+/* Checks for the Proving Ground engine: node CoreCheck.js [--calibrate] */
 const H=require('../scripts/core.js');const A=require('assert');let n=0;const ok=(name,f)=>{f();n++;console.log('ok',name)};
 const near=(a,b,e=1e-6)=>A(Math.abs(a-b)<=e,a+' vs '+b);
 const S=(sym,en,ex,m)=>{const r=H.cleanStrategy(Object.assign({symbols:sym,entry:{rules:en},exit:{rules:ex}},m));A(r.ok,r.errors.join());return r.strategy};

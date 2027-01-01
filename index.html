@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="apple-touch-icon" href="https://augustineiacopelli.github.io/appaday/icons/238.png">
-<meta name="apple-mobile-web-app-title" content="StockSight">
+<meta name="apple-mobile-web-app-title" content="Proving">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -12,9 +12,9 @@
 <script src="https://augustineiacopelli.github.io/appaday/save.js" defer></script>
 <script src="https://augustineiacopelli.github.io/appaday/models.js"></script>
 <script src="https://augustineiacopelli.github.io/appaday/keys.js" data-app="238" data-accent="#B8860B" defer></script>
-<title>StockSight | AppADay 238</title>
+<title>Proving Ground | AppADay 238</title>
 <meta name="description" content="Test a stock trading idea on past prices, then try to prove it was luck. Pretend money only.">
-<meta property="og:title" content="StockSight">
+<meta property="og:title" content="Proving Ground">
 <meta property="og:description" content="Test a trading idea, then try to prove it was luck.">
 <meta property="og:image" content="https://augustineiacopelli.github.io/appaday/icons/512/238.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -104,7 +104,7 @@ th,td{padding:4px 10px 4px 0;text-align:left;border-bottom:1px solid var(--line)
 <body>
 <header>
   <a class="back" href="https://augustineiacopelli.github.io/appaday/">&larr; AppADay</a>
-  <h1>StockSight</h1>
+  <h1>Proving Ground</h1>
   <button type="button" class="btn" id="gear" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></button>
 </header>
 <nav aria-label="Sections">
@@ -118,7 +118,7 @@ th,td{padding:4px 10px 4px 0;text-align:left;border-bottom:1px solid var(--line)
 <div id="modal" hidden><div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></div></div>
 <div id="live" class="sr" aria-live="polite"></div>
 <script>
-/* StockSight (AppADay 238) engine. Pure: no DOM, no clock, no network, no storage.
+/* Proving Ground (AppADay 238) engine. Pure: no DOM, no clock, no network, no storage.
    Rule zero: a decision made on day i uses prices up to the close of day i and fills at the OPEN of day i+1. */
 (function (root) {
 'use strict';
@@ -482,14 +482,14 @@ function samplePrices() { // 2,600 weekdays ending 2026-12-31. Not real companie
 
 var api = { KINDS: KINDS, MAX_SYMBOLS: MAX_SYMBOLS, MAX_CONDS: MAX_CONDS, cleanStrategy: cleanStrategy, strategyKey: strategyKey, condText: condText, describe: describe, cleanBars: cleanBars, jumps: jumps, align: align,
   sma: sma, change: change, offHigh: offHigh, rsi: rsi, warmup: warmup, simulate: simulate, hold: hold, metrics: metrics, edge: edge, shuffled: shuffled, luckStart: luckStart, luck: luck, nudges: nudges, sturdy: sturdy, split: split, verdict: verdict, fan: fan, forward: forward, samplePrices: samplePrices, rng: rng };
-if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.StockSightCore = api;
+if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ProvingGroundCore = api;
 })(typeof window !== 'undefined' ? window : this);
 </script>
 <script>
 /* Prices and saved state. No DOM. fetch, storage and clock are passed in, so node can test it. */
 (function (root) {
 'use strict';
-var H = typeof module !== 'undefined' && module.exports ? require('./core.js') : root.StockSightCore;
+var H = typeof module !== 'undefined' && module.exports ? require('./core.js') : root.ProvingGroundCore;
 var ALPACA = 'https://data.alpaca.markets/v2/stocks/bars';
 var SOURCES = ['sample', 'alpaca', 'csv'];
 var MAX_IDEAS = 30;
@@ -689,14 +689,14 @@ function fromRatios(r) { var v = 1; return r.map(function (x) { v *= x; return v
 
 var api = { SOURCES: SOURCES, MAX_IDEAS: MAX_IDEAS, parseCSV: parseCSV, symbolFromName: symbolFromName, nyNow: nyNow, parseBars: parseBars, dropToday: dropToday, fetchAlpaca: fetchAlpaca,
   cacheGet: cacheGet, cachePut: cachePut, cacheClear: cacheClear, blank: blank, cleanState: cleanState, mergeHistory: mergeHistory, historyFor: historyFor, recordTry: recordTry, toRatios: toRatios, fromRatios: fromRatios };
-if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.StockSightData = api;
+if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ProvingGroundData = api;
 })(typeof window !== 'undefined' ? window : this);
 </script>
 <script>
 /* Plain English to rules. Claude only translates: it is sent the typed idea and nothing else. */
 (function (root) {
 'use strict';
-var H = typeof module !== 'undefined' && module.exports ? require('./core.js') : root.StockSightCore;
+var H = typeof module !== 'undefined' && module.exports ? require('./core.js') : root.ProvingGroundCore;
 var MEAN = {
   always: 'buy right away, no condition', change: 'percent change in price over the last "days" trading days compared with "pct"',
   average: 'closing price above or below its "days"-day average', cross: '"fast"-day average above or below the "slow"-day average',
@@ -757,13 +757,13 @@ async function translate(text, key, model, textOf, fallbackSymbols, fetchFn) {
   return read(data, textOf, fallbackSymbols);
 }
 var api = { FAIL: FAIL, system: system, schema: schema, body: body, read: read, translate: translate };
-if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.StockSightAI = api;
+if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ProvingGroundAI = api;
 })(typeof window !== 'undefined' ? window : this);
 </script>
 <script>
 (function () {
 'use strict';
-var H = window.StockSightCore, D = window.StockSightData, AI = window.StockSightAI;
+var H = window.ProvingGroundCore, D = window.ProvingGroundData, AI = window.ProvingGroundAI;
 var KEY = 'appaday.238.v1', AKEY = 'appaday.238.alpaca';
 var VERDICT = { 'too-few': 'Too few trades to tell.', 'luck': 'This could easily be luck.', 'fragile': 'It falls apart when the numbers change a little.',
   'unseal': 'Nothing wrong found yet. The sealed years are the real test.', 'faded': 'It did not hold up in the years it had not seen.',
@@ -1209,7 +1209,7 @@ function tradeList(run) {
   if (!all.length) { box.appendChild(h('p', { cls: 'muted', text: 'No finished trades.' })); return box; }
   box.appendChild(h('details', {}, [h('summary', { text: 'Show every trade' }), h('div', { cls: 'scroll', tabindex: '0', role: 'region', 'aria-label': 'Trade list' }, h('table', {}, [h('tr', {}, head.map(function (x) { return h('th', { text: x }); }))].concat(rows.map(function (r) { return h('tr', {}, r.map(function (c) { return h('td', { text: c }); })); }))))]));
   box.appendChild(btn('Download trades (CSV)', '', function () {
-    download('stocksight-trades.csv', [head].concat(rows).map(function (r) { return r.map(function (c) { return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(','); }).join('\n'), 'text/csv');
+    download('proving-ground-trades.csv', [head].concat(rows).map(function (r) { return r.map(function (c) { return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(','); }).join('\n'), 'text/csv');
   }));
   return box;
 }
@@ -1342,10 +1342,10 @@ function openSettings() {
   file.addEventListener('change', function () {
     var f = file.files[0];
     if (!f) return;
-    if (f.size > 5e6) { bmsg.textContent = 'That file is too big to be a StockSight backup.'; return; }
+    if (f.size > 5e6) { bmsg.textContent = 'That file is too big to be a Proving Ground backup.'; return; }
     f.text().then(function (t) {
       var j; try { j = JSON.parse(t); } catch (e) { j = null; }
-      if (!j || j.app !== 'stocksight' || !j.state || j.state.v !== 1) { bmsg.textContent = 'That is not a StockSight backup.'; return; }
+      if (!j || (j.app !== 'proving-ground' && j.app !== 'stocksight') || !j.state || j.state.v !== 1) { bmsg.textContent = 'That is not a Proving Ground backup.'; return; }
       var next = D.cleanState(j.state);
       ask('Restore this backup?', 'It replaces your ideas and settings with ' + next.ideas.length + ' saved ideas. Your count of versions tried is kept.', 'Restore', function () {
         next.history = D.mergeHistory(state.history, next.history); state = next; save(); start(); render();
@@ -1373,10 +1373,10 @@ function openSettings() {
       cost.value = state.costPct; money.value = state.cash; edited(); save(); render(); say('Saved.');
     }),
     h('h3', { text: 'Backup' }), h('p', { text: 'Ideas, history and settings. No keys and no prices.' }),
-    btn('Download a backup', '', function () { download('stocksight-backup.json', JSON.stringify({ app: 'stocksight', saved: new Date().toISOString(), state: state }), 'application/json'); }),
+    btn('Download a backup', '', function () { download('proving-ground-backup.json', JSON.stringify({ app: 'proving-ground', saved: new Date().toISOString(), state: state }), 'application/json'); }),
     field('Restore from a backup', file), bmsg,
     h('h3', { text: 'About and limits' }),
-    h('p', { text: 'StockSight tests a trading idea on past daily prices, then tries to prove the result was luck. ' + NOTE }),
+    h('p', { text: 'Proving Ground tests a trading idea on past daily prices, then tries to prove the result was luck. ' + NOTE }),
     h('ul', {}, ['Past results do not predict the future.', 'Taxes are not counted.', 'Fills at the next day\'s open are assumed.', 'Stops are checked once a day at the close, so a loss can be larger than the number you set.', 'Only companies that still exist are easy to pick, which flatters results.', 'Alpaca data starts in 2016 and misses the 2008 crash.', 'Prices come from your own Alpaca account or file and stay on this device.', 'Not affiliated with Alpaca.'].map(function (x) { return h('li', { text: x }); })),
     h('h3', { text: 'Start over' }),
     btn('Delete everything', 'quiet', function () { ask('Delete everything?', 'Ideas, history, saved prices and the Alpaca key are erased from this device. This cannot be undone.', 'Delete everything', function () {

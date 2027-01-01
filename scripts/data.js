@@ -1,7 +1,7 @@
 /* Prices and saved state. No DOM. fetch, storage and clock are passed in, so node can test it. */
 (function (root) {
 'use strict';
-var H = typeof module !== 'undefined' && module.exports ? require('./core.js') : root.StockSightCore;
+var H = typeof module !== 'undefined' && module.exports ? require('./core.js') : root.ProvingGroundCore;
 var ALPACA = 'https://data.alpaca.markets/v2/stocks/bars';
 var SOURCES = ['sample', 'alpaca', 'csv'];
 var MAX_IDEAS = 30;
@@ -201,5 +201,5 @@ function fromRatios(r) { var v = 1; return r.map(function (x) { v *= x; return v
 
 var api = { SOURCES: SOURCES, MAX_IDEAS: MAX_IDEAS, parseCSV: parseCSV, symbolFromName: symbolFromName, nyNow: nyNow, parseBars: parseBars, dropToday: dropToday, fetchAlpaca: fetchAlpaca,
   cacheGet: cacheGet, cachePut: cachePut, cacheClear: cacheClear, blank: blank, cleanState: cleanState, mergeHistory: mergeHistory, historyFor: historyFor, recordTry: recordTry, toRatios: toRatios, fromRatios: fromRatios };
-if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.StockSightData = api;
+if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ProvingGroundData = api;
 })(typeof window !== 'undefined' ? window : this);

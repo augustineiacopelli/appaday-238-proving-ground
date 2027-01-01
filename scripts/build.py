@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Assemble StockSight (AppADay 238). usage: python3 scripts/build.py  (writes index.html)"""
+"""Assemble Proving Ground (AppADay 238). usage: python3 scripts/build.py  (writes index.html)"""
 import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..')

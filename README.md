@@ -1,8 +1,8 @@
-# StockSight (AppADay 238)
+# Proving Ground (AppADay 238)
 
 Test a stock trading idea on past prices, then try to prove it was luck. Pretend money only.
 
-**Live:** https://augustineiacopelli.github.io/appaday-238-stocksight/
+**Live:** https://augustineiacopelli.github.io/appaday-238-proving-ground/
 
 ## How it works
 

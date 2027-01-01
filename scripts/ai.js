@@ -1,7 +1,7 @@
 /* Plain English to rules. Claude only translates: it is sent the typed idea and nothing else. */
 (function (root) {
 'use strict';
-var H = typeof module !== 'undefined' && module.exports ? require('./core.js') : root.StockSightCore;
+var H = typeof module !== 'undefined' && module.exports ? require('./core.js') : root.ProvingGroundCore;
 var MEAN = {
   always: 'buy right away, no condition', change: 'percent change in price over the last "days" trading days compared with "pct"',
   average: 'closing price above or below its "days"-day average', cross: '"fast"-day average above or below the "slow"-day average',
@@ -62,5 +62,5 @@ async function translate(text, key, model, textOf, fallbackSymbols, fetchFn) {
   return read(data, textOf, fallbackSymbols);
 }
 var api = { FAIL: FAIL, system: system, schema: schema, body: body, read: read, translate: translate };
-if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.StockSightAI = api;
+if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ProvingGroundAI = api;
 })(typeof window !== 'undefined' ? window : this);

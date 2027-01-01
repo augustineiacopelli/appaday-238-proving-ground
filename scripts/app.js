@@ -1,6 +1,6 @@
 (function () {
 'use strict';
-var H = window.StockSightCore, D = window.StockSightData, AI = window.StockSightAI;
+var H = window.ProvingGroundCore, D = window.ProvingGroundData, AI = window.ProvingGroundAI;
 var KEY = 'appaday.238.v1', AKEY = 'appaday.238.alpaca';
 var VERDICT = { 'too-few': 'Too few trades to tell.', 'luck': 'This could easily be luck.', 'fragile': 'It falls apart when the numbers change a little.',
   'unseal': 'Nothing wrong found yet. The sealed years are the real test.', 'faded': 'It did not hold up in the years it had not seen.',
@@ -446,7 +446,7 @@ function tradeList(run) {
   if (!all.length) { box.appendChild(h('p', { cls: 'muted', text: 'No finished trades.' })); return box; }
   box.appendChild(h('details', {}, [h('summary', { text: 'Show every trade' }), h('div', { cls: 'scroll', tabindex: '0', role: 'region', 'aria-label': 'Trade list' }, h('table', {}, [h('tr', {}, head.map(function (x) { return h('th', { text: x }); }))].concat(rows.map(function (r) { return h('tr', {}, r.map(function (c) { return h('td', { text: c }); })); }))))]));
   box.appendChild(btn('Download trades (CSV)', '', function () {
-    download('stocksight-trades.csv', [head].concat(rows).map(function (r) { return r.map(function (c) { return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(','); }).join('\n'), 'text/csv');
+    download('proving-ground-trades.csv', [head].concat(rows).map(function (r) { return r.map(function (c) { return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(','); }).join('\n'), 'text/csv');
   }));
   return box;
 }
@@ -579,10 +579,10 @@ function openSettings() {
   file.addEventListener('change', function () {
     var f = file.files[0];
     if (!f) return;
-    if (f.size > 5e6) { bmsg.textContent = 'That file is too big to be a StockSight backup.'; return; }
+    if (f.size > 5e6) { bmsg.textContent = 'That file is too big to be a Proving Ground backup.'; return; }
     f.text().then(function (t) {
       var j; try { j = JSON.parse(t); } catch (e) { j = null; }
-      if (!j || j.app !== 'stocksight' || !j.state || j.state.v !== 1) { bmsg.textContent = 'That is not a StockSight backup.'; return; }
+      if (!j || (j.app !== 'proving-ground' && j.app !== 'stocksight') || !j.state || j.state.v !== 1) { bmsg.textContent = 'That is not a Proving Ground backup.'; return; }
       var next = D.cleanState(j.state);
       ask('Restore this backup?', 'It replaces your ideas and settings with ' + next.ideas.length + ' saved ideas. Your count of versions tried is kept.', 'Restore', function () {
         next.history = D.mergeHistory(state.history, next.history); state = next; save(); start(); render();
@@ -610,10 +610,10 @@ function openSettings() {
       cost.value = state.costPct; money.value = state.cash; edited(); save(); render(); say('Saved.');
     }),
     h('h3', { text: 'Backup' }), h('p', { text: 'Ideas, history and settings. No keys and no prices.' }),
-    btn('Download a backup', '', function () { download('stocksight-backup.json', JSON.stringify({ app: 'stocksight', saved: new Date().toISOString(), state: state }), 'application/json'); }),
+    btn('Download a backup', '', function () { download('proving-ground-backup.json', JSON.stringify({ app: 'proving-ground', saved: new Date().toISOString(), state: state }), 'application/json'); }),
     field('Restore from a backup', file), bmsg,
     h('h3', { text: 'About and limits' }),
-    h('p', { text: 'StockSight tests a trading idea on past daily prices, then tries to prove the result was luck. ' + NOTE }),
+    h('p', { text: 'Proving Ground tests a trading idea on past daily prices, then tries to prove the result was luck. ' + NOTE }),
     h('ul', {}, ['Past results do not predict the future.', 'Taxes are not counted.', 'Fills at the next day\'s open are assumed.', 'Stops are checked once a day at the close, so a loss can be larger than the number you set.', 'Only companies that still exist are easy to pick, which flatters results.', 'Alpaca data starts in 2016 and misses the 2008 crash.', 'Prices come from your own Alpaca account or file and stay on this device.', 'Not affiliated with Alpaca.'].map(function (x) { return h('li', { text: x }); })),
     h('h3', { text: 'Start over' }),
     btn('Delete everything', 'quiet', function () { ask('Delete everything?', 'Ideas, history, saved prices and the Alpaca key are erased from this device. This cannot be undone.', 'Delete everything', function () {

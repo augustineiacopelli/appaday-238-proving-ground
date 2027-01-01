@@ -1,4 +1,4 @@
-/* StockSight (AppADay 238) engine. Pure: no DOM, no clock, no network, no storage.
+/* Proving Ground (AppADay 238) engine. Pure: no DOM, no clock, no network, no storage.
    Rule zero: a decision made on day i uses prices up to the close of day i and fills at the OPEN of day i+1. */
 (function (root) {
 'use strict';
@@ -362,5 +362,5 @@ function samplePrices() { // 2,600 weekdays ending 2026-12-31. Not real companie
 
 var api = { KINDS: KINDS, MAX_SYMBOLS: MAX_SYMBOLS, MAX_CONDS: MAX_CONDS, cleanStrategy: cleanStrategy, strategyKey: strategyKey, condText: condText, describe: describe, cleanBars: cleanBars, jumps: jumps, align: align,
   sma: sma, change: change, offHigh: offHigh, rsi: rsi, warmup: warmup, simulate: simulate, hold: hold, metrics: metrics, edge: edge, shuffled: shuffled, luckStart: luckStart, luck: luck, nudges: nudges, sturdy: sturdy, split: split, verdict: verdict, fan: fan, forward: forward, samplePrices: samplePrices, rng: rng };
-if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.StockSightCore = api;
+if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ProvingGroundCore = api;
 })(typeof window !== 'undefined' ? window : this);
